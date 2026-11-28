@@ -42,7 +42,7 @@ CACHE_MAX_AGE_DAYS = 30
 # The cache version is increased whenever the meaning of the saved values
 # changes, so that old cache files are ignored and fetched again.
 
-CACHE_VERSION = 5
+CACHE_VERSION = 6
 
 NASA_DAILY_URL = "https://power.larc.nasa.gov/api/temporal/daily/point"
 NORMALS_START = "19960101"   # 30 full years of daily data (WMO normal length)
@@ -92,7 +92,7 @@ class ClimateProfile:
 
     latitude: float
     longitude: float
-    monthly: list                   # 12 MonthClimate objects, index 0 = January
+    MonthlyClimate: list            # 12 MonthClimate objects, index 0 = January
     soil_ph: float
     soil_ph_source: str             # "soilgrids", "soilgrids_nearby_11km" (or 28km, 55km),
                                     # "default" (SoilGrids failed) or "not_fetched" (not needed yet)
@@ -110,7 +110,9 @@ class ClimateProfile:
         # version of this module can still be read.
         known = {f.name for f in fields(ClimateProfile)}
         data = {key: value for key, value in data.items() if key in known}
-        data["monthly"] = [MonthClimate(**m) for m in data["monthly"]]
+        data["MonthlyClimate"] = [
+            MonthClimate(**month) for month in data["MonthlyClimate"]
+        ]
         return ClimateProfile(**data)
 
 
@@ -166,7 +168,10 @@ def _read_cache(cache, latitude: float, longitude: float):
         return None
     if datetime.now() - fetched > timedelta(days=CACHE_MAX_AGE_DAYS):
         return None
-    return ClimateProfile.from_dict(payload)
+    try:
+        return ClimateProfile.from_dict(payload)
+    except (KeyError, TypeError, ValueError):
+        return None
 
 
 def _write_cache(cache, profile: ClimateProfile) -> None:
@@ -243,21 +248,21 @@ def fetch_nasa_power(latitude: float, longitude: float):
             rain_totals[index] += float(value)
             rain_years[index].add(day[:4])
 
-    monthly = []
+    monthly_climate = []
     for index in range(12):
         if not highs[index] or not lows[index]:
             return None, None
         # Rain is summed over all years, so we divide by the number of years
         # to get the rainfall of an average month.
         years = len(rain_years[index]) or 1
-        monthly.append(MonthClimate(
+        monthly_climate.append(MonthClimate(
             month=index + 1,
             temp_high_c=round(sum(highs[index]) / len(highs[index]), 1),
             temp_low_c=round(sum(lows[index]) / len(lows[index]), 1),
             rain_mm=round(rain_totals[index] / years, 1),
         ))
 
-    return monthly, grid_elevation
+    return monthly_climate, grid_elevation
 
 
 # --------------------------------------------------------------------------- #
@@ -290,7 +295,11 @@ def fetch_elevation(latitude: float, longitude: float, attempts: int = 3):
     return None
 
 
-def apply_elevation_correction(monthly: list, grid_elevation, elevation) -> float:
+def apply_elevation_correction(
+    monthly_climate: list,
+    grid_elevation,
+    elevation,
+) -> float:
     """
     Correct the NASA temperatures from the grid cell height to the real height.
 
@@ -312,7 +321,7 @@ def apply_elevation_correction(monthly: list, grid_elevation, elevation) -> floa
     # make coastal places too warm, so the height is never taken below 0.
     elevation = max(elevation, 0.0)
     shift = round((grid_elevation - elevation) * LAPSE_RATE_C_PER_M, 1)
-    for month in monthly:
+    for month in monthly_climate:
         month.temp_high_c = round(month.temp_high_c + shift, 1)
         month.temp_low_c = round(month.temp_low_c + shift, 1)
     return shift
@@ -473,7 +482,7 @@ def lookup(latitude: float, longitude: float, cache=None,
                 if elevation is not None:
                     cached.elevation_m = elevation
                     cached.temp_adjust_c = apply_elevation_correction(
-                        cached.monthly, cached.grid_elevation_m, elevation)
+                        cached.MonthlyClimate, cached.grid_elevation_m, elevation)
                     changed = True
             if changed:
                 _write_cache(cache, cached)
@@ -486,7 +495,7 @@ def lookup(latitude: float, longitude: float, cache=None,
         elevation_job = pool.submit(fetch_elevation, latitude, longitude)
         soil_job = pool.submit(fetch_soil_ph, latitude, longitude) if with_soil else None
         try:
-            monthly, grid_elevation = nasa_job.result(
+            monthly_climate, grid_elevation = nasa_job.result(
                 timeout=max(0.0, deadline - time.monotonic()))
         except FutureTimeout:
             raise RuntimeError(
@@ -498,16 +507,20 @@ def lookup(latitude: float, longitude: float, cache=None,
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
 
-    if monthly is None:
+    if monthly_climate is None:
         raise RuntimeError(
             f"NASA POWER returned no usable climate data for {latitude}, {longitude}"
         )
-    temp_adjust = apply_elevation_correction(monthly, grid_elevation, elevation)
+    temp_adjust = apply_elevation_correction(
+        monthly_climate,
+        grid_elevation,
+        elevation,
+    )
 
     profile = ClimateProfile(
         latitude=latitude,
         longitude=longitude,
-        monthly=monthly,
+        MonthlyClimate=monthly_climate,
         soil_ph=soil_ph,
         soil_ph_source=ph_source,
         elevation_m=elevation,
@@ -528,7 +541,7 @@ def _report(profile: ClimateProfile) -> None:
     print(f"soil pH       : {profile.soil_ph} ({profile.soil_ph_source})")
     print()
     print(f"{'Month':<7}{'high':>7}{'low':>7}{'rain':>9}")
-    for month in profile.monthly:
+    for month in profile.MonthlyClimate:
         print(f"{month.month:<7}{month.temp_high_c:>7}{month.temp_low_c:>7}{month.rain_mm:>9}")
 
 

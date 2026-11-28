@@ -164,7 +164,7 @@ def recommend_crops(data, cache) -> dict:
     results = scoring.recommend(profile, month, site,
                                 preferences=scoring.Preferences(groups=groups))
 
-    this_month = profile.monthly[month - 1]
+    this_month = profile.MonthlyClimate[month - 1]
     return {
         "month": month,
         "location": {"latitude": profile.latitude, "longitude": profile.longitude},

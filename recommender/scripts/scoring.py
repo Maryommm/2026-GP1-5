@@ -305,12 +305,15 @@ def season_length(row, config: dict) -> int:
     return max(1, min(12, math.ceil(days / 30)))
 
 
-def season_window(monthly: list, start_month: int, length: int) -> list:
+def season_window(monthly_climate: list, start_month: int, length: int) -> list:
     """
     The months of one growing season. After December it continues from
     January, so a crop planted in November with 3 months gives Nov, Dec, Jan.
     """
-    return [monthly[(start_month - 1 + offset) % 12] for offset in range(length)]
+    return [
+        monthly_climate[(start_month - 1 + offset) % 12]
+        for offset in range(length)
+    ]
 
 
 # --------------------------------------------------------------------------- #
@@ -853,8 +856,8 @@ def score_species(row, climate, month: int, site: Site, config: dict):
     def window_for(start: int) -> list:
         # Trees are checked on the whole year, annual crops on their season.
         if woody:
-            return list(climate.monthly)
-        return season_window(climate.monthly, start, length)
+            return list(climate.MonthlyClimate)
+        return season_window(climate.MonthlyClimate, start, length)
 
     # Score every planting month. For a tree the year is the same whatever
     # the start month, so it is calculated once and copied to all 12 months.
