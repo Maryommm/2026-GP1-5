@@ -85,7 +85,7 @@ void main() {
       await _settle(tester);
       await tester.tap(find.byType(InteractiveViewer));
       await _settle(tester);
-      await tester.tap(find.byTooltip('Reset view'));
+      await tester.tap(find.byTooltip('Reset View'));
       await _settle(tester);
 
       expect(find.text(_hint), findsOneWidget);
@@ -94,7 +94,7 @@ void main() {
 
     testWidgets('the + button hides it for good', (tester) async {
       await _showFarm(tester);
-      await tester.tap(find.byTooltip('Zoom in'));
+      await tester.tap(find.byTooltip('Zoom In'));
       await _settle(tester);
 
       expect(_scale(tester), greaterThan(1));
@@ -109,7 +109,7 @@ void main() {
       await _settle(tester);
       expect(find.text(_hint), findsOneWidget);
 
-      await tester.tap(find.byTooltip('Zoom out'));
+      await tester.tap(find.byTooltip('Zoom Out'));
       await _settle(tester);
 
       expect(_scale(tester), lessThan(2));
@@ -142,7 +142,7 @@ void main() {
       // The farm starts as far out as the viewer lets it go, so − here
       // doesn't change the zoom.
       await _showFarm(tester);
-      await tester.tap(find.byTooltip('Zoom out'));
+      await tester.tap(find.byTooltip('Zoom Out'));
       await _settle(tester);
       expect(_scale(tester), closeTo(1, 0.001));
       expect(find.text(_hint), findsOneWidget);
@@ -153,7 +153,7 @@ void main() {
       tester,
     ) async {
       await _showFarm(tester);
-      await tester.tap(find.byTooltip('Zoom in'));
+      await tester.tap(find.byTooltip('Zoom In'));
       await _settle(tester);
 
       // Leave the farm, then come back after a restart (nothing in memory).
@@ -200,7 +200,7 @@ void main() {
     });
 
     for (final (locale, title, tooltip) in [
-      (const Locale('en'), 'My Farm', 'My plants'),
+      (const Locale('en'), 'My Farm', 'My Plants'),
       (const Locale('ar'), 'مزرعتي', 'نباتاتي'),
     ]) {
       testWidgets('My plants on the reading start side ($locale)', (

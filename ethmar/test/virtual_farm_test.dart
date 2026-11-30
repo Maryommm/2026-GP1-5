@@ -52,7 +52,7 @@ void main() {
   testWidgets('an empty farm prompts for the first plant', (tester) async {
     await _showFarm(tester, const []);
     expect(find.text('Your farm is empty'), findsOneWidget);
-    expect(find.text('Add your first plant'), findsOneWidget);
+    expect(find.text('Add Your First Plant'), findsOneWidget);
     expect(find.text('Add Plant'), findsNothing);
   });
 
@@ -79,18 +79,18 @@ void main() {
         ),
     ];
     await _showFarm(tester, full.skip(1).toList(), lands: 1);
-    expect(find.text('Add land'), findsNothing);
+    expect(find.text('Add Land'), findsNothing);
 
     FarmStore.plants.value = full;
     await _settle(tester);
-    expect(find.text('Add land'), findsOneWidget);
+    expect(find.text('Add Land'), findsOneWidget);
   });
 
   testWidgets('My plants: the custom icon, no count badge, opens the list', (
     tester,
   ) async {
     await _showFarm(tester, samplePlants);
-    final button = find.byTooltip('My plants');
+    final button = find.byTooltip('My Plants');
     expect(
       find.descendant(
         of: button,

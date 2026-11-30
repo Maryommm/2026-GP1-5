@@ -270,7 +270,7 @@ void main() {
       final sky = tester.getRect(find.byType(FarmSky));
       final before = sky;
       // Zoom in with the + button: the farm moves, the sky doesn't.
-      await tester.tap(find.byTooltip('Zoom in'));
+      await tester.tap(find.byTooltip('Zoom In'));
       await tester.pump(const Duration(milliseconds: 400));
       expect(tester.getRect(find.byType(FarmSky)), before);
       // It covers the whole screen.

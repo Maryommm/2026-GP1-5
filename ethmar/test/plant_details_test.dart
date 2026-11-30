@@ -173,7 +173,7 @@ void main() {
       await openDetails(tester);
       journey.add(entries);
       await settle(tester);
-      await tester.scrollUntilVisible(find.text('Upload a picture'), 200);
+      await tester.scrollUntilVisible(find.text('Upload a Picture'), 200);
       await settle(tester);
     }
 

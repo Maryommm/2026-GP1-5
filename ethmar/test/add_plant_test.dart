@@ -81,7 +81,7 @@ void main() {
   Future<void> openSummary(WidgetTester tester) async {
     await tester.tap(find.text('Tomato'));
     await settle(tester);
-    await tester.tap(find.text('Add plant'));
+    await tester.tap(find.text('Add Plant'));
     await settle(tester);
     expect(find.text('Confirm'), findsOneWidget);
   }
@@ -118,7 +118,7 @@ void main() {
   Future<void> openUnknown(WidgetTester tester) async {
     await tester.enterText(find.byType(TextField), 'Moringa');
     await settle(tester);
-    await tester.tap(find.text('Add it as an unknown plant'));
+    await tester.tap(find.text('Add It as an Unknown Plant'));
     await settle(tester);
   }
 
@@ -140,8 +140,8 @@ void main() {
     await openUnknown(tester);
     expect(find.byKey(const Key('unknownCategoryPicker')), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Add plant'));
-    await tester.tap(find.text('Add plant'));
+    await tester.ensureVisible(find.text('Add Plant'));
+    await tester.tap(find.text('Add Plant'));
     await settle(tester);
     expect(find.text('Choose a category for your plant'), findsOneWidget);
     expect(find.text('Confirm'), findsNothing);
@@ -166,8 +166,8 @@ void main() {
     await tester.ensureVisible(herb);
     await tester.tap(herb);
     await settle(tester);
-    await tester.ensureVisible(find.text('Add plant'));
-    await tester.tap(find.text('Add plant'));
+    await tester.ensureVisible(find.text('Add Plant'));
+    await tester.tap(find.text('Add Plant'));
     await settle(tester);
     await tester.tap(find.text('Confirm'));
     await settle(tester);
@@ -197,7 +197,7 @@ void main() {
     expect(find.text('Tomatillo'), findsOneWidget);
     expect(find.text('Cucumber'), findsNothing);
 
-    await tester.tap(find.byTooltip('Clear search'));
+    await tester.tap(find.byTooltip('Clear Search'));
     await settle(tester);
     expect(find.text('Cucumber'), findsOneWidget);
   });
@@ -212,7 +212,7 @@ void main() {
     await settle(tester);
     expect(find.text('No crop called "Moringa tree" yet'), findsOneWidget);
 
-    await tester.tap(find.text('Add it as an unknown plant'));
+    await tester.tap(find.text('Add It as an Unknown Plant'));
     await settle(tester);
     expect(find.text('Unknown plant'), findsOneWidget);
     expect(typedName(tester), 'Moringa tree');
@@ -323,7 +323,7 @@ void main() {
       findsOneWidget,
     );
     // Not stuck loading: the button shows its label again.
-    expect(find.text('Add plant'), findsOneWidget);
+    expect(find.text('Add Plant'), findsOneWidget);
     expect(tries, 1);
     await tester.pump(const Duration(seconds: 10));
   });

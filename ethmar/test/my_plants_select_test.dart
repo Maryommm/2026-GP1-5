@@ -118,9 +118,9 @@ void main() {
     await tap(tester, box(first.id!));
     expect(find.byKey(const Key('deleteSelected')), findsNothing);
 
-    await tap(tester, find.text('Select all'));
+    await tap(tester, find.text('Select All'));
     expect(find.text('${samplePlants.length} selected'), findsOneWidget);
-    await tap(tester, find.text('Deselect all'));
+    await tap(tester, find.text('Deselect All'));
     expect(find.text('0 selected'), findsOneWidget);
   });
 

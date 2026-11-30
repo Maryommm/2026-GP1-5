@@ -162,7 +162,7 @@ void main() {
     await answer('Partial sun');
     expect(find.textContaining('The sunlight in your spot is the reason'),
         findsOneWidget);
-    await tester.tap(find.text('Change my answers'));
+    await tester.tap(find.text('Change My Answers'));
     await _settle(tester);
     expect(find.text('Where will you plant?'), findsOneWidget);
 
