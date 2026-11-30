@@ -237,7 +237,7 @@ class AppStrings {
     'statusDoneLate': 'Done late',
     'missedTasks': 'Missed Tasks',
     'missedTasksHint':
-        "You can still do them, but they won't count toward your streak.",
+        "You can still do them, but they won't count toward your streak. You won't get reminders for missed tasks.",
     'missedYesterday': 'Yesterday',
     'missedTwoDaysAgo': '2 days ago',
     'missedDaysAgo': '{n} days ago',
@@ -780,7 +780,7 @@ class AppStrings {
     'statusMissed': 'فائتة',
     'statusDoneLate': 'أُنجزت متأخرة',
     'missedTasks': 'المهام الفائتة',
-    'missedTasksHint': 'تقدر تنجزها الآن، لكنها ما تُحتسب في السلسلة.',
+    'missedTasksHint': 'تقدر تنجزها الآن، لكنها ما تُحتسب في السلسلة. ولن يصلك تنبيه للمهام الفائتة.',
     'missedYesterday': 'أمس',
     'missedTwoDaysAgo': 'قبل يومين',
     'missedDaysAgo': 'قبل {n} أيام',
