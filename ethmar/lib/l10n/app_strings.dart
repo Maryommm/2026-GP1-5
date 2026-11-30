@@ -113,8 +113,6 @@ class AppStrings {
     'cropMoreFailed': "We couldn't load more crops",
     'cropLocationDenied':
         'We need your location to suggest crops for your area. Allow location access to see your recommendations',
-    'cropLocationBlocked':
-        "Location access is off for Ethmar. Allow it in your phone's settings to see crops for your area",
     'cropLocationOff':
         "Your phone's location is turned off. Turn it on to see crops for your area",
     'cropLocationUnavailable':
@@ -509,6 +507,7 @@ class AppStrings {
     'notesTitle': 'Add a note?',
     'notesLabel': 'Notes (optional)',
     'notesHint': 'e.g. First flowers appeared',
+    'errNotesLong': "Notes can't be longer than 500 characters",
     'pictureAdded': 'Picture added to your plant’s journey',
     'journeyDay': 'Day {n}',
     'uploadingPicture': 'Uploading the picture…',
@@ -667,8 +666,6 @@ class AppStrings {
     'cropMoreFailed': 'تعذّر تحميل المزيد من المحاصيل',
     'cropLocationDenied':
         'لم نتمكن من الوصول لبيانات موقعك. قم بالسماح للتطبيق بالوصول لبيانات الموقع لتتمكن من الإطلاع على التوصيات',
-    'cropLocationBlocked':
-        'أذونات الوصول للموقع مغلقة. قم بالسماح بالوصول لبيانات الموقع من الإعدادات لتتمكن من الاطلاع على التوصيات المناسبة لمنطقتك',
     'cropLocationOff':
         'خدمة الموقع مغلقة في جهازك. قم بتشغيلها لتتمكن من الاطلاع على التوصيات المناسبة لمنطقتك',
     'cropLocationUnavailable': 'لم نتمكن من تحديد موقعك. قم بالمحاولة مرة أخرى',
@@ -1044,6 +1041,7 @@ class AppStrings {
     'notesTitle': 'تضيف ملاحظة؟',
     'notesLabel': 'ملاحظات (اختياري)',
     'notesHint': 'مثلًا: طلعت أول زهرة',
+    'errNotesLong': 'لا يمكن أن تزيد الملاحظات عن 500 حرف',
     'pictureAdded': 'تمت إضافة الصورة إلى رحلة نبتتي',
     'journeyDay': 'اليوم {n}',
     'uploadingPicture': 'جارٍ رفع الصورة…',
@@ -1214,7 +1212,6 @@ class S {
   String get cropErrorOffline => t('cropErrorOffline');
   String get cropMoreFailed => t('cropMoreFailed');
   String get cropLocationDenied => t('cropLocationDenied');
-  String get cropLocationBlocked => t('cropLocationBlocked');
   String get cropLocationOff => t('cropLocationOff');
   String get cropLocationUnavailable => t('cropLocationUnavailable');
   String get cropOpenSettings => t('cropOpenSettings');
@@ -1588,6 +1585,7 @@ class S {
   String get notesTitle => t('notesTitle');
   String get notesLabel => t('notesLabel');
   String get notesHint => t('notesHint');
+  String get errNotesLong => t('errNotesLong');
   String get pictureAdded => t('pictureAdded');
   /// "Day 12": which day of the plant's life a journey photo is from.
   String journeyDay(int n) => t('journeyDay').replaceAll('{n}', '$n');

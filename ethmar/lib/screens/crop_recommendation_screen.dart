@@ -520,8 +520,9 @@ class _ErrorView extends StatelessWidget {
       'UNAUTHENTICATED' => s.cropErrorSignIn,
       'UNAVAILABLE' => s.cropErrorClimate,
       'NETWORK' => s.cropErrorOffline,
-      'LOCATION_DENIED' => s.cropLocationDenied,
-      'LOCATION_BLOCKED' => s.cropLocationBlocked,
+      // Denied once or permanently: the same message, so the user sees one
+      // way to allow location (see _actions).
+      'LOCATION_DENIED' || 'LOCATION_BLOCKED' => s.cropLocationDenied,
       'LOCATION_OFF' => s.cropLocationOff,
       'LOCATION_UNAVAILABLE' => s.cropLocationUnavailable,
       _ => s.cropError,
@@ -541,15 +542,24 @@ class _ErrorView extends StatelessWidget {
     if (signIn != null && status == 'UNAUTHENTICATED') {
       return [EthmarButton(label: s.loginButton, onPressed: signIn)];
     }
-    // Denied once: trying again shows the location prompt again.
-    if (status == 'LOCATION_DENIED') {
-      return [EthmarButton(label: s.mapAllowLocation, onPressed: onRetry)];
-    }
-    // Off or blocked: only the phone's settings can change it. The screen
-    // tries again automatically when the user comes back.
+    // Denied once: trying again shows the location prompt again. Denied
+    // permanently: Android won't show the prompt again, so the same button
+    // opens the phone's settings instead. The screen tries again
+    // automatically when the user comes back.
     final open = onOpenSettings;
-    if (open != null &&
-        (status == 'LOCATION_OFF' || status == 'LOCATION_BLOCKED')) {
+    if (status == 'LOCATION_DENIED' ||
+        (status == 'LOCATION_BLOCKED' && open != null)) {
+      return [
+        EthmarButton(
+          label: s.mapAllowLocation,
+          onPressed: status == 'LOCATION_BLOCKED'
+              ? () => open!(status!)
+              : onRetry,
+        ),
+      ];
+    }
+    // Off: only the phone's settings can turn location on.
+    if (open != null && status == 'LOCATION_OFF') {
       return [
         EthmarButton(label: s.cropOpenSettings, onPressed: () => open(status!)),
         const SizedBox(height: 4),

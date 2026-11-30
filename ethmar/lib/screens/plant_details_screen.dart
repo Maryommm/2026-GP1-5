@@ -1231,14 +1231,30 @@ class _NotesDialogState extends State<_NotesDialog> {
   final _notes = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    // Redraws the counter and the error while the user types.
+    _notes.addListener(() => setState(() {}));
+  }
+
+  @override
   void dispose() {
     _notes.dispose();
     super.dispose();
   }
 
+  /// The notes are too long to save; the user is told and Save is disabled.
+  bool get _tooLong => _notes.text.trim().length > _maxNotes;
+
+  void _save() {
+    if (_tooLong) return;
+    Navigator.of(context).pop(_notes.text.trim());
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
+    final count = _notes.text.trim().length;
     return Dialog(
       backgroundColor: AppColors.surface,
       insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 32),
@@ -1262,13 +1278,39 @@ class _NotesDialogState extends State<_NotesDialog> {
               hint: s.notesHint,
               controller: _notes,
               textInputAction: TextInputAction.done,
-              inputFormatters: [LengthLimitingTextInputFormatter(_maxNotes)],
-              onSubmitted: (_) => Navigator.of(context).pop(_notes.text.trim()),
+              onSubmitted: (_) => _save(),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 6),
+            // The error (when too long) on the start side, the character
+            // count on the end side.
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: _tooLong
+                      ? Text(
+                          s.errNotesLong,
+                          key: const Key('notesTooLong'),
+                          style: AppText.small(context, color: AppColors.error),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  '$count/$_maxNotes',
+                  key: const Key('notesCounter'),
+                  textDirection: TextDirection.ltr,
+                  style: AppText.small(
+                    context,
+                    color: _tooLong ? AppColors.error : AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
             EthmarButton(
               label: s.save,
-              onPressed: () => Navigator.of(context).pop(_notes.text.trim()),
+              onPressed: _tooLong ? null : _save,
             ),
             const SizedBox(height: 4),
             Center(
