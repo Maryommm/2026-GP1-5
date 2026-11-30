@@ -164,7 +164,6 @@ class _LeafScanScreenState extends State<LeafScanScreen>
                           camera: _camera,
                           failed: _cameraFailed,
                           analysing: _analysing,
-                          onRetry: _startCamera,
                         ),
                       ),
                     ),
@@ -236,12 +235,10 @@ class _Viewfinder extends StatelessWidget {
     required this.camera,
     required this.failed,
     required this.analysing,
-    required this.onRetry,
   });
   final CameraController? camera;
   final bool failed;
   final bool analysing;
-  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -267,7 +264,7 @@ class _Viewfinder extends StatelessWidget {
             if (live)
               _CameraFill(camera: camera!)
             else
-              _NoCamera(failed: failed, onRetry: onRetry),
+              _NoCamera(failed: failed),
             AnimatedOpacity(
               opacity: analysing ? 1 : 0,
               duration: const Duration(milliseconds: 250),
@@ -314,9 +311,8 @@ class _CameraFill extends StatelessWidget {
 
 /// Shown while the camera starts, or when there isn't one.
 class _NoCamera extends StatelessWidget {
-  const _NoCamera({required this.failed, required this.onRetry});
+  const _NoCamera({required this.failed});
   final bool failed;
-  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -348,7 +344,6 @@ class _NoCamera extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: AppText.small(context, color: AppColors.textPrimary),
                 ),
-                EthmarLink(label: s.tryAgain, onTap: onRetry),
               ],
             ],
           ),
