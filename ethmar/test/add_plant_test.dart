@@ -104,8 +104,8 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: AddPlantScreen()));
     await settle(tester);
 
-    await tester.ensureVisible(find.text('Other plants'));
-    await tester.tap(find.text('Other plants'));
+    await tester.ensureVisible(find.text('Other crops'));
+    await tester.tap(find.text('Other crops'));
     await settle(tester);
     expect(find.text('Tomato'), findsNothing);
 

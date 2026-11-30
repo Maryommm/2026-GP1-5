@@ -61,8 +61,8 @@ enum CropCategory {
     AppColors.info,
   ),
   other(
-    // Mostly decorative plants (see cropCatalog), so it's called "plants".
-    BiText('Other plants', 'نباتات أخرى'),
+    // Crops that fit none of the other categories (see cropCatalog).
+    BiText('Other crops', 'محاصيل أخرى'),
     'assets/images/GRAIN.png',
     'assets/images/GRAINicon.png',
     AppColors.forest,

@@ -176,6 +176,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> {
       if (context.mounted) {
         _error(context, switch (e.error) {
           JourneyPhotoError.network => s.errNetwork,
+          JourneyPhotoError.tooLarge => s.errProfilePhotoSize,
           JourneyPhotoError.rateLimited => s.errProfilePhotoRateLimit,
           JourneyPhotoError.unreadableImage ||
           JourneyPhotoError.unsupportedImage => s.errImageRead,
