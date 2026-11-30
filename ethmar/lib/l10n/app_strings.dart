@@ -165,6 +165,7 @@ class AppStrings {
     'note_rain_ok': 'The rain in your area covers its water needs',
     'note_light_ok': 'The sunlight in your spot suits it',
     'note_water_ok': 'How often you water suits it',
+    'note_ph_ok': 'The soil acidity in your area suits it',
     'note_water_more_often':
         'Needs watering a few times a week, more often than you plan',
     'note_water_less_often':
@@ -175,6 +176,8 @@ class AppStrings {
         'Needs an acidic potting mix made for acid-loving plants',
     'note_needs_alkaline_soil':
         'Needs less acidic soil than yours: mix garden lime into the soil',
+    'note_prefers_more_acidic': 'Prefers slightly more acidic soil than yours',
+    'note_prefers_more_alkaline': 'Prefers slightly less acidic soil than yours',
     'note_plant_next_month': 'Best planted next month, in {month}',
     'note_plant_later': 'Best planted in {month}',
     'note_needs_shade':
@@ -715,6 +718,7 @@ class AppStrings {
     'note_rain_ok': 'أمطار منطقتك تكفي احتياجه من الماء',
     'note_light_ok': 'كمية الشمس في مكانك تناسبه',
     'note_water_ok': 'معدل سقيك يناسب احتياجه من الماء',
+    'note_ph_ok': 'حموضة التربة في منطقتك تناسبه',
     'note_water_more_often': 'يحتاج سقيًا عدة مرات في الأسبوع، أكثر مما تخطط له',
     'note_water_less_often': 'يفضّل التربة الجافة: اترك التربة تجف بين كل سقية وأخرى',
     'note_needs_acidic_soil':
@@ -723,6 +727,8 @@ class AppStrings {
         'يحتاج تربة زراعية حمضية مخصصة للنباتات المحبة للحموضة',
     'note_needs_alkaline_soil':
         'يحتاج تربة أقل حموضة من تربتك: أضف الجير الزراعي إلى التربة',
+    'note_prefers_more_acidic': 'يفضّل تربة أكثر حموضة قليلًا من تربتك',
+    'note_prefers_more_alkaline': 'يفضّل تربة أقل حموضة قليلًا من تربتك',
     'note_plant_next_month': 'أفضل وقت لزراعته الشهر القادم، في {month}',
     'note_plant_later': 'أفضل وقت لزراعته في {month}',
     'note_needs_shade':
